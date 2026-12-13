@@ -1,177 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwiftNet Fiber — Broadband ISP Portal & App</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success: #16a34a;
-      --warning: #d97706;
-      --danger: #dc2626;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem; display: flex; justify-content: space-between;
-      align-items: center; position: sticky; top: 0; z-index: 100;
-    }
-    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); }
-    .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
-    .btn {
-      padding: 0.55rem 1rem; border-radius: 8px; border: none;
-      font-weight: 600; cursor: pointer; font-size: 0.88rem; transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 1.25rem; }
-    .hidden { display: none !important; }
-    .hero {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
-      padding: 2.75rem 1.5rem; border-radius: 14px; text-align: center; margin-bottom: 1.75rem;
-    }
-    .hero h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
-    .hero p { opacity: 0.92; max-width: 560px; margin: 0 auto 1.25rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); margin-bottom: 1.25rem;
-    }
-    .plan-speed { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
-    .plan-price { font-size: 1.2rem; font-weight: 700; margin: 0.35rem 0; }
-    .plan-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
-    .form-group { margin-bottom: 0.85rem; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem; }
-    input, select, textarea {
-      width: 100%; padding: 0.6rem; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.9rem;
-    }
-    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
-    .badge-success { background: #dcfce7; color: var(--success); }
-    .badge-warning { background: #fef3c7; color: var(--warning); }
-    .badge-danger { background: #fee2e2; color: var(--danger); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--border); }
-    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-    .stat-value { font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; }
-    .stat-label { color: var(--muted); font-size: 0.82rem; }
-    .tabs { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1.25rem; }
-    .tab-btn {
-      padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border);
-      background: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 200;
-    }
-    .modal { background: #fff; border-radius: 12px; max-width: 400px; width: 100%; padding: 1.5rem; }
-    .mono {
-      font-family: monospace; font-size: 0.8rem; background: #0f172a;
-      color: #38bdf8; padding: 0.75rem; border-radius: 8px; overflow-x: auto; margin-top: 0.75rem;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwiftNet Fiber — ISP Portal</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f1f5f9;margin:0;color:#0f172a}
+header{background:#fff;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1;position:sticky;top:0}
+.btn{padding:8px 16px;border-radius:6px;border:none;font-weight:600;cursor:pointer;background:#2563eb;color:#fff}
+.btn-out{background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+.box{max-width:1000px;margin:20px auto;padding:0 15px}
+.hero{background:#1e3a8a;color:#fff;padding:35px 20px;border-radius:12px;text-align:center;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-bottom:20px}
+.card{background:#fff;padding:20px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:15px}
+input,select,textarea{width:100%;padding:8px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.modal-box{background:#fff;padding:25px;border-radius:10px;width:90%;max-width:360px}
+</style>
 </head>
 <body>
+<header>
+  <strong style="color:#2563eb;font-size:20px">SwiftNet Fiber</strong>
+  <div id="pubNav"><button class="btn" onclick="document.getElementById('loginM').classList.remove('hide')">Login</button></div>
+  <div id="userNav" class="hide"><span id="rTag" style="margin-right:10px;font-weight:700"></span><button class="btn btn-out" onclick="out()">Logout</button></div>
+</header>
 
-  <header>
-    <div class="logo">SwiftNet Fiber</div>
-    <div class="nav-actions" id="navPublic">
-      <button class="btn btn-outline" onclick="scrollToEl('inquirySection')">New Connection</button>
-      <button class="btn btn-primary" onclick="toggleModal('loginModal', true)">Login</button>
-    </div>
-    <div class="nav-actions hidden" id="navLoggedIn">
-      <span id="roleBadge" class="badge badge-success">ROLE</span>
-      <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
-    </div>
-  </header>
+<div id="pub" class="box">
+  <div class="hero"><h1>High-Speed Fiber Broadband</h1><p>Unlimited Plans • Instant Setup • 24/7 Local Zone Support</p></div>
+  <div class="grid">
+    <div class="card"><h2 style="color:#2563eb">50 Mbps</h2><p><strong>₹499</strong> / 30 Days • Unlimited</p><button class="btn" style="width:100%" onclick="document.getElementById('pIn').value='50 Mbps - ₹499'">Select Plan</button></div>
+    <div class="card" style="border:2px solid #2563eb"><h2 style="color:#2563eb">100 Mbps</h2><p><strong>₹699</strong> / 30 Days • Unlimited</p><button class="btn" style="width:100%" onclick="document.getElementById('pIn').value='100 Mbps - ₹699'">Select Plan</button></div>
+    <div class="card"><h2 style="color:#2563eb">200 Mbps</h2><p><strong>₹999</strong> / 30 Days • Unlimited</p><button class="btn" style="width:100%" onclick="document.getElementById('pIn').value='200 Mbps - ₹999'">Select Plan</button></div>
+  </div>
+  <div class="card"><h3>New Connection Enquiry</h3>
+    <form onsubmit="event.preventDefault();alert('Enquiry Submitted!');this.reset()">
+      <input placeholder="Full Name" required><input placeholder="Mobile Number" required>
+      <select required><option value="">Select Zone</option><option>Osmanpura</option><option>Roshangate</option><option>Padagaon</option><option>Satara</option></select>
+      <input id="pIn" value="100 Mbps - ₹699" readonly><textarea placeholder="Installation Address" required></textarea>
+      <button class="btn" style="width:100%">Submit Connection Request</button>
+    </form>
+  </div>
+</div>
 
-  <main id="publicView" class="container">
-    <section class="hero">
-      <h1>High-Speed Fiber Broadband for Home & Office</h1>
-      <p>Unlimited fiber internet, instant router setup, and 24/7 local zone support.</p>
-      <button class="btn" style="background:#fff; color:var(--primary);" onclick="scrollToEl('plansSection')">View Internet Plans</button>
-    </section>
+<div id="cust" class="box hide">
+  <h2>Customer App View — Rahul Sharma (Osmanpura)</h2>
+  <div class="grid">
+    <div class="card"><h3>100 Mbps Unlimited</h3><p>Status: <strong style="color:green">PPPoE Online</strong> • Expires: 24 Dec 2026</p><button class="btn" onclick="alert('Sandbox Payment: ₹699 Paid & RADIUS Renewed!')">Renew / Pay ₹699</button></div>
+    <div class="card"><h3>Session & Receipts</h3><p>PPPoE: rahul_osmp@swift • IP: 103.44.192.88<br>Last Receipt: #INV-2091 (₹699 Paid via UPI)</p></div>
+  </div>
+</div>
 
-    <h2 id="plansSection" style="margin-bottom:0.85rem;">Broadband Plans (Module 06)</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="plan-speed">50 Mbps</div>
-        <div class="plan-price">₹499 <span style="font-size:0.82rem; font-weight:400;">/ 30 Days</span></div>
-        <div class="plan-meta">Unlimited Data • Free Installation • Zone Support</div>
-        <button class="btn btn-primary" style="width:100%;" onclick="selectPlan('50 Mbps - ₹499')">Request Connection</button>
-      </div>
-      <div class="card" style="border: 2px solid var(--primary);">
-        <span class="badge badge-success" style="margin-bottom:0.4rem;">Most Popular</span>
-        <div class="plan-speed">100 Mbps</div>
-        <div class="plan-price">₹699 <span style="font-size:0.82rem; font-weight:400;">/ 30 Days</span></div>
-        <div class="plan-meta">Unlimited Data • Dual-Band Wi-Fi • Priority Support</div>
-        <button class="btn btn-primary" style="width:100%;" onclick="selectPlan('100 Mbps - ₹699')">Request Connection</button>
-      </div>
-      <div class="card">
-        <div class="plan-speed">200 Mbps</div>
-        <div class="plan-price">₹999 <span style="font-size:0.82rem; font-weight:400;">/ 30 Days</span></div>
-        <div class="plan-meta">Unlimited Data • 4K Zero Buffering • Static IP Ready</div>
-        <button class="btn btn-primary" style="width:100%;" onclick="selectPlan('200 Mbps - ₹999')">Request Connection</button>
-      </div>
-    </div>
+<div id="staff" class="box hide">
+  <h2>Staff Field & Collection Panel</h2>
+  <div class="card"><table><tr><th>Task</th><th>Customer</th><th>Zone</th><th>Action</th></tr><tr><td>#TKT-814</td><td>Sneha Kulkarni</td><td>Satara</td><td><button class="btn" onclick="this.textContent='Resolved'">Resolve</button></td></tr><tr><td>#COL-302</td><td>Amit Deshmukh (₹699)</td><td>Osmanpura</td><td><button class="btn" onclick="this.textContent='Collected'">Log Cash</button></td></tr></table></div>
+</div>
 
-    <div id="inquirySection" class="card" style="max-width:580px; margin:0 auto;">
-      <h2 style="margin-bottom:0.4rem;">New Connection Enquiry (Module 03)</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:1rem;">Enter your details and our local zone technician will reach out.</p>
-      <form onsubmit="handleEnquiry(event)">
-        <div class="form-group"><label>Full Name</label><input type="text" required placeholder="Enter your full name" /></div>
-        <div class="form-group"><label>Mobile Number</label><input type="tel" required placeholder="10-digit mobile number" /></div>
-        <div class="form-group">
-          <label>Service Zone (Module 04)</label>
-          <select required>
-            <option value="">Select your zone</option>
-            <option>Osmanpura</option>
-            <option>Roshangate</option>
-            <option>Padagaon</option>
-            <option>Satara</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Selected Plan</label><input type="text" id="enqPlan" value="100 Mbps - ₹699" readonly /></div>
-        <div class="form-group"><label>Installation Address</label><textarea rows="2" required placeholder="House/Flat No, Street, Landmark"></textarea></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Connection Request</button>
-      </form>
-      <p id="enqSuccess" class="hidden" style="color:var(--success); font-weight:700; margin-top:0.8rem;">Enquiry submitted! Our zone staff will contact you shortly.</p>
-    </div>
-  </main>
+<div id="admin" class="box hide">
+  <h2>Admin & Network Control Panel</h2>
+  <div class="grid"><div class="card">Active Users: <h2>1,284</h2></div><div class="card">Suspended: <h2 style="color:red">46</h2></div><div class="card">Unpaid: <h2>₹32,450</h2></div></div>
+  <div class="card"><h3>RADIUS / MikroTik PPPoE & NAT Log Tracer</h3><table><tr><th>Customer</th><th>Zone</th><th>Status</th><th>Control</th></tr><tr><td>Rahul Sharma</td><td>Osmanpura</td><td>Active</td><td><button class="btn btn-out" onclick="alert('MikroTik PPPoE Suspended')">Suspend</button></td></tr><tr><td>Vikram Patil</td><td>Padagaon</td><td>Suspended</td><td><button class="btn" onclick="alert('MikroTik PPPoE Restored')">Restore</button></td></tr></table><p style="background:#0f172a;color:#38bdf8;padding:10px;border-radius:6px;font-family:monospace;font-size:12px">NAT LOG MATCH: Rahul Sharma (rahul_osmp@swift) | 100.64.12.45:49152 -> 103.44.192.88:54321</p></div>
+</div>
 
-  <section id="customerView" class="container hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-      <div><h2>Welcome, Rahul Sharma</h2><p style="color:var(--muted); font-size:0.85rem;">Account ID: CUST-1042 • Zone: Osmanpura</p></div>
-      <span class="badge badge-success">PPPoE Online</span>
-    </div>
-    <div class="grid">
-      <div class="card" style="margin-bottom:0;">
-        <div class="stat-label">Active Internet Plan</div>
-        <div class="stat-value" style="color:var(--primary);">100 Mbps Unlimited</div>
-        <p style="font-size:0.85rem; color:var(--muted); margin:0.4rem 0 0.8rem;">Expires: <strong>24 Dec 2026</strong> (12 days left)</p>
-        <button class="btn btn-primary" style="width:100%;" onclick="alert('Sandbox Gateway: ₹699 paid! RADIUS expiry extended by 30 days.')">Renew / Pay ₹699</button>
-      </div>
-      <div class="card" style="margin-bottom:0;">
-        <div class="stat-label">RADIUS / MikroTik Session (Module 10)</div>
-        <p style="margin-top:0.4rem; font-size:0.88rem;"><strong>PPPoE User:</strong> rahul_osmp@swift</p>
-        <p style="font-size:0.88rem;"><strong>Assigned IP:</strong> 103.44.192.88</p>
-        <p style="font-size:0.88rem;"><strong>Data Usage:</strong> 214.6 GB used</p>
-      </div>
-    </div>
-    <div class="card">
-      <h3 style="margin-bottom:0.75rem;">Invoices & Payment Receipts (Module 11)</h3>
-      <div class="table-wrap">
-        <table>
+<div id="loginM" class="modal hide">
+  <div class="modal-box">
+    <h3>Portal & App Login</h3>
+    <select id="rSel"><option value="cust">Customer App View</option><option value="staff">Staff Panel View</option><option value="admin">Admin & Network View</option></select>
+    <input value="9823012345"><input type="password" value="123456">
+    <button class="btn" style="width:100%" onclick="go()">Sign In</button>
+  </div>
+</div>
+
+<script>
+function go(){
+  var r=document.getElementById('rSel').value;
+  document.getElementById('loginM').classList.add('hide');
+  ['pub','cust','staff','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));
+  document.getElementById('pubNav').classList.add('hide');
+  document.getElementById('userNav').classList.remove('hide');
+  document.getElementById('rTag').textContent=r.toUpperCase()+' VIEW';
+  document.getElementById(r).classList.remove('hide');
+}
+function out(){
+  ['cust','staff','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));
+  document.getElementById('pub').classList.remove('hide');
+  document.getElementById('userNav').classList.add('hide');
+  document.getElementById('pubNav').classList.remove('hide');
+}
+</script>
+</body>
+</html>
